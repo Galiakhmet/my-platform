@@ -1,104 +1,1414 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>My Platform</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial;
-            background: #f4f6f9;
-        }
-
-        .navbar {
-            background: #2c3e50;
-            padding: 15px;
-            color: white;
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .navbar a {
-            color: white;
-            text-decoration: none;
-            margin-left: 15px;
-        }
-
-        .hero {
-            text-align: center;
-            padding: 60px;
-            background: linear-gradient(to right, #667eea, #764ba2);
-            color: white;
-        }
-
-        .cards {
-            display: flex;
-            justify-content: center;
-            margin-top: 40px;
-            gap: 20px;
-        }
-
-        .card {
-            background: white;
-            padding: 30px;
-            width: 250px;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            text-align: center;
-        }
-
-        .card h3 {
-            margin-top: 0;
-        }
-
-        button {
-            padding: 10px 20px;
-            border: none;
-            background: #764ba2;
-            color: white;
-            border-radius: 20px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #5a3790;
-        }
-    </style>
-</head>
-<body>
-
-<div class="navbar">
-    <div><b>MyPlatform</b></div>
-    <div>
-        <a href="#">Home</a>
-        <a href="#">Courses</a>
-        <a href="#">Contact</a>
+<!doctype html>
+<html lang="kk" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Цифрлық білім беру ресурсы</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Nunito', sans-serif;
+    }
+    .code-font {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(99, 102, 241, 0.6); }
+    }
+    @keyframes slide-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-float { animation: float 3s ease-in-out infinite; }
+    .animate-glow { animation: pulse-glow 2s ease-in-out infinite; }
+    .animate-slide-up { animation: slide-up 0.5s ease-out forwards; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .task-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
+    }
+    .nav-item.active {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white;
+    }
+    .progress-ring {
+      transform: rotate(-90deg);
+    }
+    .difficulty-easy { border-left: 4px solid #10b981; }
+    .difficulty-medium { border-left: 4px solid #f59e0b; }
+    .difficulty-hard { border-left: 4px solid #ef4444; }
+    .difficulty-expert { border-left: 4px solid #8b5cf6; }
+    
+    .attempt-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-left: 8px;
+    }
+    .attempt-correct { background: #d1fae5; color: #065f46; }
+    .attempt-incorrect { background: #fee2e2; color: #991b1b; }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-slate-800 overflow-auto">
+  <div id="app" class="h-full w-full"><!-- Navigation -->
+   <nav class="fixed top-0 left-0 right-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-indigo-500/20">
+    <div class="max-w-7xl mx-auto px-4 py-3">
+     <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+       <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center animate-glow">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+        </svg>
+       </div>
+       <div>
+        <h1 id="nav-title" class="text-lg font-bold text-white">Цифрлық білім беру ресурсы</h1>
+        <p id="nav-subtitle" class="text-xs text-indigo-300">Дарынды оқушыларға арналған платформа</p>
+       </div>
+      </div>
+      <div class="flex items-center gap-2"><button onclick="showSection('home')" class="nav-item active px-4 py-2 rounded-lg text-sm font-semibold transition-all" data-section="home"> 🏠 Басты </button> <button onclick="showSection('tasks')" class="nav-item px-4 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:bg-slate-800 transition-all" data-section="tasks"> 📚 Тапсырмалар </button> <button onclick="showSection('projects')" class="nav-item px-4 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:bg-slate-800 transition-all" data-section="projects"> 🚀 Жобалар </button> <button onclick="showSection('progress')" class="nav-item px-4 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:bg-slate-800 transition-all" data-section="progress"> 📊 Прогресс </button> <button onclick="showSection('results')" class="nav-item px-4 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:bg-slate-800 transition-all" data-section="results"> 🏆 Нәтижелер </button>
+      </div>
+     </div>
     </div>
-</div>
-
-<div class="hero">
-    <h1>Welcome to My Platform 🚀</h1>
-    <p>Build your future with coding</p>
-</div>
-
-<div class="cards">
-    <div class="card">
-        <h3>Python Course</h3>
-        <p>Learn Python from zero</p>
-        <button>Start</button>
+   </nav><!-- Main Content -->
+   <main class="pt-20 pb-8 px-4 min-h-full">
+    <div class="max-w-7xl mx-auto"><!-- Home Section -->
+     <section id="section-home" class="animate-slide-up"><!-- Hero -->
+      <div class="glass-card rounded-3xl p-8 mb-8 relative overflow-hidden">
+       <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-indigo-500/20 to-purple-500/20 rounded-full blur-3xl"></div>
+       <div class="relative flex flex-col lg:flex-row items-center gap-8">
+        <div class="flex-1">
+         <h2 class="text-4xl font-extrabold mb-4"><span class="gradient-text">Алгоритмдік ойлауды</span> <br>
+          дамыту платформасы</h2>
+         <p class="text-slate-600 text-lg mb-6">Интерактивті тапсырмалар, логикалық есептер және бағдарламалау тәжірибесі арқылы IT-құзыреттілігіңізді арттырыңыз.</p>
+         <div class="flex gap-4"><button onclick="showSection('tasks')" class="px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold rounded-xl hover:shadow-lg hover:shadow-indigo-500/30 transition-all"> Тапсырмаларды бастау → </button> <button onclick="showSection('projects')" class="px-6 py-3 bg-slate-100 text-slate-700 font-bold rounded-xl hover:bg-slate-200 transition-all"> Жобаларды көру </button>
+         </div>
+        </div>
+        <div class="animate-float">
+         <svg class="w-48 h-48" viewbox="0 0 200 200"><defs>
+           <lineargradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#6366f1" />
+            <stop offset="100%" style="stop-color:#a855f7" />
+           </lineargradient>
+          </defs> <circle cx="100" cy="100" r="80" fill="url(#grad1)" opacity="0.1" /> <circle cx="100" cy="100" r="60" fill="url(#grad1)" opacity="0.2" /> <text x="100" y="115" text-anchor="middle" font-size="60">
+           🧠
+          </text>
+         </svg>
+        </div>
+       </div>
+      </div><!-- Skills Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+       <div class="glass-card rounded-2xl p-6 task-card transition-all cursor-pointer" onclick="showSection('tasks')">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center mb-4 text-2xl">
+         🔢
+        </div>
+        <h3 class="font-bold text-lg mb-2">Алгоритмдер</h3>
+        <p class="text-slate-500 text-sm">Сұрыптау, іздеу, рекурсия және динамикалық бағдарламалау</p>
+        <div class="mt-4 flex items-center text-indigo-600 font-semibold text-sm">
+         5 тапсырма <span class="ml-auto">→</span>
+        </div>
+       </div>
+       <div class="glass-card rounded-2xl p-6 task-card transition-all cursor-pointer" onclick="showSection('tasks')">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center mb-4 text-2xl">
+         🧩
+        </div>
+        <h3 class="font-bold text-lg mb-2">Логика</h3>
+        <p class="text-slate-500 text-sm">Логикалық есептер, головоломкалар және ойлау жаттығулары</p>
+        <div class="mt-4 flex items-center text-indigo-600 font-semibold text-sm">
+         5 тапсырма <span class="ml-auto">→</span>
+        </div>
+       </div>
+       <div class="glass-card rounded-2xl p-6 task-card transition-all cursor-pointer" onclick="showSection('tasks')">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center mb-4 text-2xl">
+         💻
+        </div>
+        <h3 class="font-bold text-lg mb-2">Бағдарламалау</h3>
+        <p class="text-slate-500 text-sm">Python, JavaScript және практикалық кодтау дағдылары</p>
+        <div class="mt-4 flex items-center text-indigo-600 font-semibold text-sm">
+         7 тапсырма <span class="ml-auto">→</span>
+        </div>
+       </div>
+       <div class="glass-card rounded-2xl p-6 task-card transition-all cursor-pointer" onclick="showSection('projects')">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center mb-4 text-2xl">
+         🚀
+        </div>
+        <h3 class="font-bold text-lg mb-2">Жобалар</h3>
+        <p class="text-slate-500 text-sm">Шығармашылық жобалар және командалық жұмыс</p>
+        <div class="mt-4 flex items-center text-indigo-600 font-semibold text-sm">
+         8 жоба <span class="ml-auto">→</span>
+        </div>
+       </div>
+      </div><!-- Quick Stats -->
+      <div class="glass-card rounded-2xl p-6">
+       <h3 class="font-bold text-xl mb-4 flex items-center gap-2">📈 Платформа статистикасы</h3>
+       <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="stats-grid">
+        <div class="text-center p-4 bg-indigo-50 rounded-xl">
+         <div class="text-3xl font-bold text-indigo-600">
+          17
+         </div>
+         <div class="text-sm text-slate-500">
+          Тапсырмалар
+         </div>
+        </div>
+        <div class="text-center p-4 bg-emerald-50 rounded-xl">
+         <div class="text-3xl font-bold text-emerald-600" id="stat-completed">
+          0
+         </div>
+         <div class="text-sm text-slate-500">
+          Әрекеттер
+         </div>
+        </div>
+        <div class="text-center p-4 bg-purple-50 rounded-xl">
+         <div class="text-3xl font-bold text-purple-600" id="stat-correct">
+          0
+         </div>
+         <div class="text-sm text-slate-500">
+          Дұрыс
+         </div>
+        </div>
+        <div class="text-center p-4 bg-orange-50 rounded-xl">
+         <div class="text-3xl font-bold text-orange-600" id="stat-points">
+          0
+         </div>
+         <div class="text-sm text-slate-500">
+          Ұпайлар
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- Tasks Section -->
+     <section id="section-tasks" class="hidden">
+      <div class="mb-6">
+       <h2 class="text-3xl font-bold text-white mb-2">📚 Тапсырмалар кітапханасы</h2>
+       <p class="text-indigo-300">Деңгейіңізге сай тапсырманы таңдаңыз. Әрбір тапсырманы қайта-қайта орындап, жауапты дұрыс беруге тырысыңыз!</p>
+      </div><!-- Filter Tabs -->
+      <div class="flex gap-2 mb-6 flex-wrap"><button onclick="filterTasks('all')" class="filter-btn active px-4 py-2 rounded-lg bg-indigo-600 text-white font-semibold text-sm" data-filter="all"> Барлығы </button> <button onclick="filterTasks('algorithm')" class="filter-btn px-4 py-2 rounded-lg bg-slate-700 text-slate-300 font-semibold text-sm hover:bg-slate-600" data-filter="algorithm"> 🔢 Алгоритмдер </button> <button onclick="filterTasks('logic')" class="filter-btn px-4 py-2 rounded-lg bg-slate-700 text-slate-300 font-semibold text-sm hover:bg-slate-600" data-filter="logic"> 🧩 Логика </button> <button onclick="filterTasks('coding')" class="filter-btn px-4 py-2 rounded-lg bg-slate-700 text-slate-300 font-semibold text-sm hover:bg-slate-600" data-filter="coding"> 💻 Бағдарламалау </button>
+      </div><!-- Tasks Grid -->
+      <div id="tasks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Tasks will be rendered here -->
+      </div>
+     </section><!-- Projects Section -->
+     <section id="section-projects" class="hidden">
+      <div class="mb-6">
+       <h2 class="text-3xl font-bold text-white mb-2">🚀 Шығармашылық жобалар</h2>
+       <p class="text-indigo-300">Практикалық дағдыларды дамытатын жобалар</p>
+      </div>
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"><!-- Projects will be rendered here -->
+      </div>
+     </section><!-- Progress Section -->
+     <section id="section-progress" class="hidden">
+      <div class="mb-6">
+       <h2 class="text-3xl font-bold text-white mb-2">📊 Менің прогресім</h2>
+       <p class="text-indigo-300">Орындалған тапсырмалар мен жетістіктер</p>
+      </div><!-- Progress Overview -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+       <div class="glass-card rounded-2xl p-6 col-span-1 lg:col-span-2">
+        <h3 class="font-bold text-lg mb-4">Соңғы белсенділік</h3>
+        <div id="recent-activity" class="space-y-3">
+         <div class="text-center py-8 text-slate-400">
+          <div class="text-4xl mb-2">
+           📝
+          </div>
+          <p>Әзірше орындалған тапсырмалар жоқ</p><button onclick="showSection('tasks')" class="mt-4 px-4 py-2 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition-all"> Тапсырманы бастау </button>
+         </div>
+        </div>
+       </div>
+       <div class="glass-card rounded-2xl p-6">
+        <h3 class="font-bold text-lg mb-4">Жалпы статистика</h3>
+        <div class="flex flex-col items-center">
+         <svg class="progress-ring w-32 h-32 mb-4" viewbox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#e2e8f0" stroke-width="8" /> <circle id="progress-circle" cx="50" cy="50" r="40" fill="none" stroke="url(#progressGrad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2" /> <defs>
+           <lineargradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#6366f1" />
+            <stop offset="100%" style="stop-color:#a855f7" />
+           </lineargradient>
+          </defs>
+         </svg>
+         <div class="text-center">
+          <div class="text-3xl font-bold text-indigo-600" id="progress-percent">
+           0%
+          </div>
+          <div class="text-sm text-slate-500">
+           Дұрыстық
+          </div>
+         </div>
+        </div>
+        <div class="mt-6 space-y-3">
+         <div class="flex justify-between items-center"><span class="text-slate-600">Әрекеттер</span> <span class="font-bold text-indigo-600" id="progress-attempts">0</span>
+         </div>
+         <div class="flex justify-between items-center"><span class="text-slate-600">Дұрыс жауап</span> <span class="font-bold text-emerald-600" id="progress-completed">0</span>
+         </div>
+         <div class="flex justify-between items-center"><span class="text-slate-600">Жиналған ұпай</span> <span class="font-bold text-purple-600" id="progress-points">0</span>
+         </div>
+        </div>
+       </div>
+      </div><!-- Completed Tasks List -->
+      <div class="glass-card rounded-2xl p-6">
+       <h3 class="font-bold text-lg mb-4">Тапсырмалар тарихы</h3>
+       <div id="completed-tasks-list">
+        <div class="text-center py-8 text-slate-400">
+         Орындалған тапсырмалар осында көрінеді
+        </div>
+       </div>
+      </div>
+     </section><!-- Results Section -->
+     <section id="section-results" class="hidden">
+      <div class="mb-6">
+       <h2 class="text-3xl font-bold text-white mb-2">🏆 Тапсырмалар нәтижесі</h2>
+       <p class="text-indigo-300">Барлық тапсырмалар бойынша толық статистика</p>
+      </div><!-- Results Stats Overview -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+       <div class="glass-card rounded-xl p-5">
+        <div class="text-sm text-slate-600 mb-1">
+         Жалпы әрекеттер
+        </div>
+        <div class="text-3xl font-bold text-indigo-600" id="results-total">
+         0
+        </div>
+       </div>
+       <div class="glass-card rounded-xl p-5">
+        <div class="text-sm text-slate-600 mb-1">
+         Дұрыс жауаптар
+        </div>
+        <div class="text-3xl font-bold text-emerald-600" id="results-correct">
+         0
+        </div>
+       </div>
+       <div class="glass-card rounded-xl p-5">
+        <div class="text-sm text-slate-600 mb-1">
+         Қате жауаптар
+        </div>
+        <div class="text-3xl font-bold text-red-600" id="results-incorrect">
+         0
+        </div>
+       </div>
+       <div class="glass-card rounded-xl p-5">
+        <div class="text-sm text-slate-600 mb-1">
+         Жалпы ұпай
+        </div>
+        <div class="text-3xl font-bold text-purple-600" id="results-points">
+         0
+        </div>
+       </div>
+      </div><!-- Results Table -->
+      <div class="glass-card rounded-2xl p-6">
+       <h3 class="font-bold text-lg mb-4">Тапсырмалар бойынша нәтижелер</h3>
+       <div class="overflow-x-auto">
+        <table class="w-full">
+         <thead>
+          <tr class="border-b-2 border-slate-200">
+           <th class="text-left py-3 px-4 font-semibold text-slate-700">Тапсырма</th>
+           <th class="text-center py-3 px-4 font-semibold text-slate-700">Әрекеттер</th>
+           <th class="text-center py-3 px-4 font-semibold text-slate-700">Дұрыс</th>
+           <th class="text-center py-3 px-4 font-semibold text-slate-700">Қате</th>
+           <th class="text-center py-3 px-4 font-semibold text-slate-700">Дұрыстық</th>
+           <th class="text-right py-3 px-4 font-semibold text-slate-700">Ұпайлар</th>
+          </tr>
+         </thead>
+         <tbody id="results-tbody">
+          <tr>
+           <td colspan="6" class="text-center py-8 text-slate-400">Әзірше орындалған тапсырмалар жоқ</td>
+          </tr>
+         </tbody>
+        </table>
+       </div>
+      </div>
+     </section><!-- Task Modal -->
+     <div id="task-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+      <div class="glass-card rounded-3xl max-w-2xl w-full max-h-[90%] overflow-auto animate-slide-up">
+       <div class="p-6">
+        <div class="flex justify-between items-start mb-4">
+         <div class="flex-1"><span id="modal-category" class="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-100 text-indigo-600 mb-2 inline-block">Алгоритм</span>
+          <h3 id="modal-title" class="text-2xl font-bold mb-2">Тапсырма атауы</h3>
+          <div id="modal-attempts" class="text-sm text-slate-500"></div>
+         </div><button onclick="closeModal()" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition-all"> ✕ </button>
+        </div>
+        <div id="modal-content" class="prose max-w-none mb-6"><!-- Task content -->
+        </div>
+        <div class="border-t pt-4">
+         <div class="mb-4"><label class="block text-sm font-semibold mb-2">Сіздің жауабыңыз:</label> <textarea id="solution-input" class="w-full h-32 p-4 border rounded-xl code-font text-sm resize-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Жауапты осында жазыңыз..."></textarea>
+         </div>
+         <div class="mb-4"><label class="block text-sm font-semibold mb-2">Ескертпелер (қосымша):</label> <input type="text" id="notes-input" class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Қосымша ескертпелер...">
+         </div>
+         <div class="flex gap-3"><button id="submit-solution-btn" onclick="submitSolution()" class="flex-1 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold rounded-xl hover:shadow-lg transition-all"> ✓ Тексеру </button> <button onclick="closeModal()" class="px-6 py-3 bg-slate-100 text-slate-700 font-bold rounded-xl hover:bg-slate-200 transition-all"> Жабу </button>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Project Modal -->
+     <div id="project-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+      <div class="glass-card rounded-3xl max-w-3xl w-full max-h-[90%] overflow-auto animate-slide-up">
+       <div class="p-8">
+        <div class="flex justify-between items-start mb-6">
+         <div class="flex items-start gap-4 flex-1">
+          <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-4xl"><span id="project-modal-icon">🚀</span>
+          </div>
+          <div class="flex-1">
+           <h3 id="project-modal-title" class="text-3xl font-bold mb-2">Жоба атауы</h3>
+           <div class="flex items-center gap-3 mb-2"><span id="project-modal-duration" class="text-sm text-slate-600">⏱️ 2 сағат</span> <span id="project-modal-difficulty" class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-100 text-emerald-600">Жеңіл</span>
+           </div>
+          </div>
+         </div><button onclick="closeProjectModal()" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition-all"> ✕ </button>
+        </div>
+        <div class="mb-6">
+         <h4 class="font-bold text-lg mb-2">📋 Сипаттама</h4>
+         <p id="project-modal-description" class="text-slate-600">Жоба сипаттамасы</p>
+        </div>
+        <div class="mb-6">
+         <h4 class="font-bold text-lg mb-3">🛠️ Қажетті дағдылар</h4>
+         <div id="project-modal-skills" class="flex flex-wrap gap-2"><!-- Skills will be rendered here -->
+         </div>
+        </div>
+        <div class="mb-6">
+         <h4 class="font-bold text-lg mb-3">📝 Орындау қадамдары</h4>
+         <ol id="project-modal-steps" class="list-decimal list-inside space-y-2 text-slate-700"><!-- Steps will be rendered here -->
+         </ol>
+        </div>
+        <div class="mb-6">
+         <h4 class="font-bold text-lg mb-3">💡 Қосымша идеялар</h4>
+         <ul id="project-modal-ideas" class="list-disc list-inside space-y-1 text-slate-600"><!-- Ideas will be rendered here -->
+         </ul>
+        </div>
+        <div class="flex gap-3 pt-4 border-t"><button onclick="closeProjectModal()" class="flex-1 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold rounded-xl hover:shadow-lg transition-all"> Түсінікті, бастаймын! 🚀 </button>
+        </div>
+       </div>
+      </div>
+     </div>
     </div>
+   </main>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      platform_title: 'Цифрлық білім беру ресурсы',
+      welcome_message: 'Дарынды оқушыларға арналған платформа',
+      background_color: '#0f172a',
+      surface_color: '#ffffff',
+      text_color: '#1e293b',
+      primary_action_color: '#6366f1',
+      secondary_action_color: '#8b5cf6'
+    };
 
-    <div class="card">
-        <h3>Web Development</h3>
-        <p>Create beautiful websites</p>
-        <button>Start</button>
-    </div>
+    // Tasks data with correct answers
+    const tasksData = [
+      {
+        id: 'alg1',
+        category: 'algorithm',
+        title: 'Екілік іздеу алгоритмі',
+        difficulty: 'easy',
+        points: 10,
+        description: 'Сұрыпталған массивтен элементті табу үшін екілік іздеу алгоритмін жазыңыз.',
+        correctAnswer: '3',
+        answerType: 'exact',
+        content: `
+          <p><strong>Тапсырма:</strong> Сұрыпталған бүтін сандар массиві мен іздейтін сан берілген. Екілік іздеу алгоритмін қолданып, санның индексін табыңыз.</p>
+          <p><strong>Мысал:</strong></p>
+          <pre class="bg-slate-100 p-3 rounded-lg code-font text-sm">Массив: [1, 3, 5, 7, 9, 11, 13]
+Іздейтін сан: 7
+Жауап: ? (индекс)</pre>
+          <p><strong>Көмек:</strong> Массивтің ортасын тауып, іздейтін санмен салыстырыңыз. Индекс 0-ден басталады.</p>
+        `
+      },
+      {
+        id: 'alg2',
+        category: 'algorithm',
+        title: 'Көпіршікті сұрыптау',
+        difficulty: 'easy',
+        points: 10,
+        description: 'Bubble Sort алгоритмін іске асырыңыз және оның жұмыс принципін түсіндіріңіз.',
+        correctAnswer: '[11, 12, 22, 25, 34, 64, 90]',
+        answerType: 'contains',
+        content: `
+          <p><strong>Тапсырма:</strong> Берілген массивті көпіршікті сұрыптау (Bubble Sort) алгоритмімен өсу ретімен сұрыптаңыз.</p>
+          <p><strong>Мысал:</strong></p>
+          <pre class="bg-slate-100 p-3 rounded-lg code-font text-sm">Бастапқы: [64, 34, 25, 12, 22, 11, 90]
+Нәтиже: ?</pre>
+          <p><strong>Көмек:</strong> Көршілес элементтерді салыстырып, қажет болса орындарын ауыстырыңыз.</p>
+        `
+      },
+      {
+        id: 'alg3',
+        category: 'algorithm',
+        title: 'Рекурсивті факториал',
+        difficulty: 'medium',
+        points: 15,
+        description: 'Рекурсия көмегімен факториалды есептейтін функция жазыңыз.',
+        correctAnswer: '120',
+        answerType: 'exact',
+        content: `
+          <p><strong>Тапсырма:</strong> 5! (факториал) мәнін есептеңіз.</p>
+          <p><strong>Формула:</strong> 5! = 5 × 4 × 3 × 2 × 1</p>
+          <pre class="bg-slate-100 p-3 rounded-lg code-font text-sm">factorial(5) = ?</pre>
+          <p><strong>Көмек:</strong> Базалық жағдай: 0! = 1, 1! = 1</p>
+        `
+      },
+      {
+        id: 'alg4',
+        category: 'algorithm',
+        title: 'Фибоначчи қатары',
+        difficulty: 'medium',
+        points: 15,
+        description: 'Фибоначчи қатарының n-ші мүшесін табатын алгоритм жазыңыз.',
+        correctAnswer: '8',
+        answerType: 'exact',
+        content: `
+          <p><strong>Тапсырма:</strong> Фибоначчи қатарының 6-шы элементін табыңыз.</p>
+          <p><strong>Қатар:</strong> 0, 1, 1, 2, 3, 5, 8, 13, 21, ...</p>
+          <pre class="bg-slate-100 p-3 rounded-lg code-font text-sm">fib(0)=0, fib(1)=1, fib(2)=1, fib(3)=2...
+fib(6) = ?</pre>
+          <p><strong>Көмек:</strong> Әрбір сан алдыңғы екі санның қосындысы.</p>
+        `
+      },
+      {
+        id: 'alg5',
+        category: 'algorithm',
+        title: 'Жылдам сұрыптау (Quick Sort)',
+        difficulty: 'hard',
+        points: 25,
+        description: 'Quick Sort алгоритмінің уақыт күрделілігін анықтаңыз.',
+        correctAnswer: 'O(n log n)',
+        answerType: 'contains',
+        content: `
+          <p><strong>Тапсырма:</strong> Quick Sort алгоритмінің орташа жағдайдағы уақыт күрделілігі қандай?</p>
+          <pre class="bg-slate-100 p-3 rounded-lg code-font text-sm">Мысал: [10, 7, 8, 9, 1, 5] → [1, 5, 7, 8, 9, 10]</pre>
+          <p><strong>Сұрақ:</strong> Орташа жағдайда (Average case) уақыт күрделілігі?</p>
+          <p><strong>Көмек:</strong> Big O notation түрінде жауап беріңіз.</p>
+        `
+      },
+      {
+        id: 'log1',
+        category: 'logic',
+        title: 'Ханой мұнаралары',
+        difficulty: 'medium',
+        points: 20,
+        description: 'Ханой мұнаралары есебін шешіңіз.',
+        correctAnswer: '7',
+        answerType: 'exact',
+        content: `
+          <p><strong>Тапсырма:</strong> 3 дискіні А бағанасынан С бағанасына В бағанасын көмекші ретінде қолданып жылжытыңыз.</p>
+          <p><strong>Ережелер:</strong></p>
+          <ul>
+            <li>Бір уақытта тек 1 диск жылжытуға болады</li>
+            <li>Үлкен дискіні кіші дискінің үстіне қоюға болмайды</li>
+          </ul>
+          <p><strong>Сұрақ:</strong> 3 диск үшін ең аз қадам саны қанша?</p>
+          <p><strong>Көмек:</strong> Формула: 2^n - 1</p>
+        `
+      },
+      {
+        id: 'log2',
+        category: 'logic',
+        title: 'Логикалық өрнектер',
+        difficulty: 'easy',
+        points: 10,
+        description: 'Берілген логикалық өрнектердің нәтижесін табыңыз.',
+        correctAnswer: 'true',
+        answerType: 'contains',
+        content: `
+          <p><strong>Тапсырма:</strong> Келесі өрнектің мәнін анықтаңыз (A=true, B=false):</p>
+          <pre class="bg-slate-100 p-3 rounded-lg code-font text-sm">(A AND B) OR (NOT B) = ?</pre>
+          <p><strong>Есептеу:</strong></p>
+          <ul>
+            <li>A AND B = true AND false = false</li>
+            <li>NOT B = NOT false = true</li>
+            <li>false OR true = ?</li>
+          </ul>
+        `
+      },
+      {
+        id: 'log3',
+        category: 'logic',
+        title: 'Санды тап',
+        difficulty: 'medium',
+        points: 15,
+        description: '1-ден 100-ге дейінгі санды ең аз сұраумен табыңыз.',
+        correctAnswer: '7',
+        answerType: 'exact',
+        content: `
+          <p><strong>Ойын:</strong> Компьютер 1-ден 100-ге дейін сан ойлады. Сіз "көп пе, аз ба?" деген сұрақтар қоя аласыз.</p>
+          <p><strong>Мақсат:</strong> Ең аз сұраумен санды табу.</p>
+          <p><strong>Сұрақ:</strong> 1-ден 100-ге дейін санды табу үшін ең көп дегенде неше сұрақ қажет?</p>
+          <p><strong>Көмек:</strong> Екілік іздеу: 2^n >= 100. n=?</p>
+        `
+      },
+      {
+        id: 'log4',
+        category: 'logic',
+        title: 'Жаңбыр болжамы',
+        difficulty: 'easy',
+        points: 10,
+        description: 'Шарттық операторлар арқылы логикалық есеп.',
+        correctAnswer: 'жаңбыр',
+        answerType: 'contains',
+        content: `
+          <p><strong>Тапсырма:</strong> Температура мен ылғалдылыққа байланысты болжам жасаңыз.</p>
+          <pre class="bg-slate-100 p-3 rounded-lg code-font text-sm">Егер температура < 0 → Қар
+Егер температура >= 0 ЖӘНЕ ылғалдылық > 80% → Жаңбыр
+Егер температура >= 0 ЖӘНЕ ылғалдылық <= 80% → Ашық</pre>
+          <p><strong>Сұрақ:</strong> Температура = 5°C, ылғалдылық = 90% болса не болады?</p>
+        `
+      },
+      {
+        id: 'log5',
+        category: 'logic',
+        title: '8 ханшайым есебі',
+        difficulty: 'expert',
+        points: 30,
+        description: '8×8 шахмат тақтасына 8 ханшайымды орналастырыңыз.',
+        correctAnswer: '92',
+        answerType: 'contains',
+        content: `
+          <p><strong>Тапсырма:</strong> 8×8 шахмат тақтасында 8 ханшайымды бір-бірін ұрмайтындай орналастыру.</p>
+          <p><strong>Шарт:</strong> Ешбір ханшайым бір қатарда, бағанда немесе диагональда болмауы керек.</p>
+          <p><strong>Сұрақ:</strong> Неше түрлі шешім бар?</p>
+          <p><strong>Көмек:</strong> Backtracking алгоритмімен тексеру қажет.</p>
+        `
+      },
+      {
+        id: 'cod1',
+        category: 'coding',
+        title: 'Палиндром тексеру',
+        difficulty: 'easy',
+        points: 10,
+        description: 'Берілген сөздің палиндром екенін тексеретін функция жазыңыз.',
+        correctAnswer: 'true',
+        answerType: 'contains',
+        content: `
+          <p><strong>Тапсырма:</strong> "radar" сөзі палиндром ма?</p>
+          <pre class="bg-slate-100 p-3 rounded-lg code-font text-sm">isPalindrome("radar") → ?
+isPalindrome("hello") → false</pre>
+          <p><strong>Көмек:</strong> Сөзді кері оқыңыз және салыстырыңыз.</p>
+        `
+      },
+      {
+        id: 'cod2',
+        category: 'coding',
+        title: 'Жай сандар',
+        difficulty: 'easy',
+        points: 10,
+        description: 'n-ге дейінгі барлық жай сандарды табатын программа жазыңыз.',
+        correctAnswer: '[2, 3, 5, 7, 11, 13, 17, 19]',
+        answerType: 'contains',
+        content: `
+          <p><strong>Тапсырма:</strong> 1-ден 20-ға дейінгі барлық жай сандарды жазыңыз.</p>
+          <pre class="bg-slate-100 p-3 rounded-lg code-font text-sm">primes(20) → ?</pre>
+          <p><strong>Анықтама:</strong> Жай сан - тек 1-ге және өзіне ғана бөлінетін сан.</p>
+        `
+      },
+      {
+        id: 'cod3',
+        category: 'coding',
+        title: 'FizzBuzz',
+        difficulty: 'easy',
+        points: 10,
+        description: 'Классикалық FizzBuzz есебін шешіңіз.',
+        correctAnswer: 'FizzBuzz',
+        answerType: 'contains',
+        content: `
+          <p><strong>Тапсырма:</strong> 15 санына не шығады?</p>
+          <p><strong>Ережелер:</strong></p>
+          <ul>
+            <li>3-ке бөлінсе → "Fizz"</li>
+            <li>5-ке бөлінсе → "Buzz"</li>
+            <li>Екеуіне де бөлінсе → "FizzBuzz"</li>
+            <li>Басқа жағдайда → санның өзі</li>
+          </ul>
+        `
+      },
+      {
+        id: 'cod4',
+        category: 'coding',
+        title: 'Анаграмма тексеру',
+        difficulty: 'medium',
+        points: 15,
+        description: 'Екі сөздің анаграмма екенін тексеріңіз.',
+        correctAnswer: 'true',
+        answerType: 'contains',
+        content: `
+          <p><strong>Тапсырма:</strong> "listen" және "silent" сөздері анаграмма ма?</p>
+          <pre class="bg-slate-100 p-3 rounded-lg code-font text-sm">isAnagram("listen", "silent") → ?
+isAnagram("hello", "world") → false</pre>
+          <p><strong>Анықтама:</strong> Анаграмма - бірдей әріптерден тұратын сөздер.</p>
+        `
+      },
+      {
+        id: 'cod5',
+        category: 'coding',
+        title: 'Массивтегі қайталанбайтын сан',
+        difficulty: 'medium',
+        points: 15,
+        description: 'Массивте тек бір рет кездесетін санды табыңыз.',
+        correctAnswer: '4',
+        answerType: 'exact',
+        content: `
+          <p><strong>Тапсырма:</strong> Массивте барлық сандар екіден кездеседі, тек біреуінен басқа. Сол санды табыңыз.</p>
+          <pre class="bg-slate-100 p-3 rounded-lg code-font text-sm">findUnique([2, 3, 2, 4, 3]) → ?</pre>
+          <p><strong>Көмек:</strong> Әрбір элементті санаңыз немесе XOR операциясын қолданыңыз.</p>
+        `
+      },
+      {
+        id: 'cod6',
+        category: 'coding',
+        title: 'Калькулятор',
+        difficulty: 'medium',
+        points: 20,
+        description: 'Қарапайым калькулятор программасын жазыңыз.',
+        correctAnswer: '5',
+        answerType: 'exact',
+        content: `
+          <p><strong>Тапсырма:</strong> 2 + 3 = ?</p>
+          <pre class="bg-slate-100 p-3 rounded-lg code-font text-sm">calculate("2 + 3") → ?
+calculate("10 / 2") → 5
+calculate("3 * 4") → 12</pre>
+          <p><strong>Көмек:</strong> Қарапайым арифметикалық амал.</p>
+        `
+      },
+      {
+        id: 'cod7',
+        category: 'coding',
+        title: 'Email валидация',
+        difficulty: 'hard',
+        points: 25,
+        description: 'Email адресін тексеретін валидатор жазыңыз.',
+        correctAnswer: 'дұрыс',
+        answerType: 'contains',
+        content: `
+          <p><strong>Тапсырма:</strong> "student@gmail.com" email дұрыс па?</p>
+          <p><strong>Email ережелері:</strong></p>
+          <ul>
+            <li>@ символы болуы керек</li>
+            <li>@ алдында мәтін болуы керек</li>
+            <li>@ кейін домен болуы керек (.com, .kz, т.б.)</li>
+          </ul>
+          <p><strong>Көмек:</strong> Берілген email барлық ережелерге сәйкес келе ме?</p>
+        `
+      }
+    ];
 
-    <div class="card">
-        <h3>AI Projects</h3>
-        <p>Build smart applications</p>
-        <button>Start</button>
-    </div>
-</div>
+    // Projects data
+    const projectsData = [
+      {
+        id: 'proj1',
+        title: 'Калькулятор қосымшасы',
+        description: 'HTML, CSS, JavaScript көмегімен интерактивті калькулятор жасау. Пайдаланушы сандарды енгізіп, қарапайым арифметикалық амалдарды орындай алады.',
+        difficulty: 'easy',
+        duration: '2 сағат',
+        skills: ['HTML', 'CSS', 'JavaScript'],
+        icon: '🧮',
+        steps: [
+          'HTML құрылымын жасау (дисплей, батырмалар)',
+          'CSS стильдерін қосу (түрлі-түсті дизайн)',
+          'JavaScript көмегімен есептеу логикасын жазу',
+          'Операцияларды тексеру және қателерді өңдеу'
+        ],
+        ideas: [
+          'Тарих функциясын қосу (алдыңғы есептеулер)',
+          'Пернетақта қолдауын қосу',
+          'Ғылыми калькулятор режимін қосу'
+        ]
+      },
+      {
+        id: 'proj2',
+        title: 'Тапсырмалар тізімі (To-Do)',
+        description: 'Тапсырмаларды қосу, өшіру, белгілеу функциялары бар қосымша. LocalStorage көмегімен деректерді сақтау.',
+        difficulty: 'easy',
+        duration: '3 сағат',
+        skills: ['HTML', 'CSS', 'JavaScript', 'LocalStorage'],
+        icon: '✅',
+        steps: [
+          'Тапсырма қосу формасын жасау',
+          'Тапсырмалар тізімін көрсету',
+          'Орындалған/орындалмаған деп белгілеу',
+          'LocalStorage-ке сақтау функциясын қосу',
+          'Тапсырманы өшіру мүмкіндігін қосу'
+        ],
+        ideas: [
+          'Тапсырмаларды санат бойынша топтау',
+          'Маңыздылық деңгейін белгілеу',
+          'Мерзімді (deadline) қою мүмкіндігі'
+        ]
+      },
+      {
+        id: 'proj3',
+        title: 'Ауа райы қосымшасы',
+        description: 'API көмегімен қаланың ауа райын көрсететін қосымша. Температура, ылғалдылық және басқа деректерді көрсетеді.',
+        difficulty: 'medium',
+        duration: '4 сағат',
+        skills: ['JavaScript', 'API', 'Fetch'],
+        icon: '🌤️',
+        steps: [
+          'OpenWeatherMap API кілтін алу',
+          'Қала атын енгізу интерфейсін жасау',
+          'API-дан деректерді fetch көмегімен алу',
+          'Температура, ылғалдылық, жел деректерін көрсету',
+          'Ауа райына сай иконкаларды қосу'
+        ],
+        ideas: [
+          '5 күнгі болжам көрсету',
+          'Геолокация арқылы автоматты анықтау',
+          'Бірнеше қаланы салыстыру'
+        ]
+      },
+      {
+        id: 'proj4',
+        title: 'Викторина ойыны',
+        description: 'Сұрақ-жауап форматындағы интерактивті ойын. Пайдаланушы сұрақтарға жауап беріп, ұпай жинайды.',
+        difficulty: 'medium',
+        duration: '4 сағат',
+        skills: ['JavaScript', 'DOM', 'Events'],
+        icon: '❓',
+        steps: [
+          'Сұрақтар массивін жасау',
+          'Сұрақты және жауап нұсқаларын көрсету',
+          'Жауапты тексеру логикасын жазу',
+          'Ұпай санау жүйесін қосу',
+          'Нәтиже экранын жасау'
+        ],
+        ideas: [
+          'Әртүрлі қиындық деңгейлері',
+          'Уақыт шектеуін қосу',
+          'Лидерлер тақтасы (leaderboard)'
+        ]
+      },
+      {
+        id: 'proj5',
+        title: 'Жылан ойыны (Snake)',
+        description: 'Canvas көмегімен классикалық жылан ойынын жасау. Жылан тағамды жеп, ұзара береді.',
+        difficulty: 'hard',
+        duration: '6 сағат',
+        skills: ['JavaScript', 'Canvas', 'Game Loop'],
+        icon: '🐍',
+        steps: [
+          'Canvas элементін орнату',
+          'Жыланның қозғалысын бағдарламалау',
+          'Тағамды кездейсоқ орналастыру',
+          'Соқтығысуды тексеру (қабырға, өз денесі)',
+          'Ұпай жүйесін қосу'
+        ],
+        ideas: [
+          'Жылдамдықты арттыру деңгейлері',
+          'Бонус тағамдар қосу',
+          'Ең жоғары ұпайды сақтау'
+        ]
+      },
+      {
+        id: 'proj6',
+        title: 'Чат қосымшасы',
+        description: 'Нақты уақыттағы хабарлама жіберу жүйесі. WebSocket технологиясын қолдану.',
+        difficulty: 'hard',
+        duration: '8 сағат',
+        skills: ['JavaScript', 'WebSocket', 'Node.js'],
+        icon: '💬',
+        steps: [
+          'Node.js серверін орнату',
+          'WebSocket байланысын құру',
+          'Хабарлама жіберу интерфейсін жасау',
+          'Хабарламаларды нақты уақытта көрсету',
+          'Пайдаланушы атын көрсету'
+        ],
+        ideas: [
+          'Смайликтер қолдауы',
+          'Файл жіберу мүмкіндігі',
+          'Бөлмелерге бөлу (rooms)'
+        ]
+      },
+      {
+        id: 'proj7',
+        title: 'Портфолио сайты',
+        description: 'Жеке портфолио веб-сайтын құру. Өзіңіз туралы ақпарат, жобалар және байланыс ақпараты.',
+        difficulty: 'easy',
+        duration: '3 сағат',
+        skills: ['HTML', 'CSS', 'Responsive Design'],
+        icon: '👤',
+        steps: [
+          'Басты бет дизайнын жасау',
+          '"Мен туралы" бөлімін қосу',
+          'Жобалар галереясын жасау',
+          'Байланыс формасын қосу',
+          'Адаптивті дизайн қосу (мобильге)'
+        ],
+        ideas: [
+          'Анимациялар қосу',
+          'Қараңғы/ашық тақырып (dark/light mode)',
+          'Блог бөлімін қосу'
+        ]
+      },
+      {
+        id: 'proj8',
+        title: 'E-commerce дүкені',
+        description: 'Онлайн дүкен интерфейсін жасау (себет, тауарлар). Тауарларды қарау, себетке қосу және тапсырыс беру.',
+        difficulty: 'expert',
+        duration: '12 сағат',
+        skills: ['JavaScript', 'React', 'State Management'],
+        icon: '🛒',
+        steps: [
+          'Тауарлар каталогын жасау',
+          'Тауарды себетке қосу функциясын жазу',
+          'Себетті көрсету және өңдеу',
+          'Іздеу және сүзгілеу қосу',
+          'Тапсырыс рәсімдеу формасын жасау'
+        ],
+        ideas: [
+          'Пайдаланушы есеп жазбасы',
+          'Тауарларды салыстыру',
+          'Тілек тізімі (wishlist)'
+        ]
+      }
+    ];
 
-</body>
+    // State
+    let currentData = [];
+    let currentTask = null;
+    let currentFilter = 'all';
+
+    // Initialize Data SDK
+    const dataHandler = {
+      onDataChanged(data) {
+        currentData = data;
+        updateStats();
+        renderProgress();
+        renderResults();
+        updateTasksCompletion();
+      }
+    };
+
+    // Initialize SDKs
+    async function initApp() {
+      // Initialize Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (config) => {
+            const navTitle = document.getElementById('nav-title');
+            const navSubtitle = document.getElementById('nav-subtitle');
+            
+            if (navTitle) navTitle.textContent = config.platform_title || defaultConfig.platform_title;
+            if (navSubtitle) navSubtitle.textContent = config.welcome_message || defaultConfig.welcome_message;
+            
+            document.body.style.background = `linear-gradient(135deg, ${config.background_color || defaultConfig.background_color}, ${config.primary_action_color || defaultConfig.primary_action_color}20, ${config.background_color || defaultConfig.background_color})`;
+          },
+          mapToCapabilities: (config) => ({
+            recolorables: [
+              {
+                get: () => config.background_color || defaultConfig.background_color,
+                set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); }
+              },
+              {
+                get: () => config.surface_color || defaultConfig.surface_color,
+                set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); }
+              },
+              {
+                get: () => config.text_color || defaultConfig.text_color,
+                set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+              },
+              {
+                get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); }
+              },
+              {
+                get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+                set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); }
+              }
+            ],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ['platform_title', config.platform_title || defaultConfig.platform_title],
+            ['welcome_message', config.welcome_message || defaultConfig.welcome_message]
+          ])
+        });
+      }
+
+      // Initialize Data SDK
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error('Data SDK initialization failed');
+        }
+      }
+
+      // Render initial content
+      renderTasks();
+      renderProjects();
+    }
+
+    // Navigation
+    function showSection(sectionId) {
+      document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`section-${sectionId}`).classList.remove('hidden');
+      
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.remove('active');
+        btn.classList.add('text-slate-300', 'hover:bg-slate-800');
+        btn.classList.remove('text-white');
+      });
+      
+      const activeBtn = document.querySelector(`.nav-item[data-section="${sectionId}"]`);
+      if (activeBtn) {
+        activeBtn.classList.add('active');
+        activeBtn.classList.remove('text-slate-300', 'hover:bg-slate-800');
+      }
+    }
+
+    // Filter tasks
+    function filterTasks(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.classList.remove('bg-slate-700', 'text-slate-300');
+          btn.classList.add('bg-indigo-600', 'text-white', 'active');
+        } else {
+          btn.classList.add('bg-slate-700', 'text-slate-300');
+          btn.classList.remove('bg-indigo-600', 'text-white', 'active');
+        }
+      });
+      renderTasks();
+    }
+
+    // Render tasks
+    function renderTasks() {
+      const grid = document.getElementById('tasks-grid');
+      const filtered = currentFilter === 'all' 
+        ? tasksData 
+        : tasksData.filter(t => t.category === currentFilter);
+      
+      grid.innerHTML = filtered.map(task => {
+        const attempts = currentData.filter(d => d.task_id === task.id);
+        const correctAttempts = attempts.filter(d => d.is_correct).length;
+        const totalAttempts = attempts.length;
+        
+        const difficultyClass = `difficulty-${task.difficulty}`;
+        const difficultyLabels = { easy: 'Жеңіл', medium: 'Орташа', hard: 'Қиын', expert: 'Эксперт' };
+        const categoryIcons = { algorithm: '🔢', logic: '🧩', coding: '💻' };
+        
+        return `
+          <div class="glass-card rounded-2xl p-6 task-card transition-all ${difficultyClass}" onclick="openTask('${task.id}')">
+            <div class="flex items-start justify-between mb-3">
+              <span class="text-3xl">${categoryIcons[task.category]}</span>
+              ${correctAttempts > 0 ? `<span class="text-emerald-500 text-xl">✓ ${correctAttempts}</span>` : ''}
+            </div>
+            <h4 class="font-bold text-lg mb-2">${task.title}</h4>
+            <p class="text-slate-500 text-sm mb-4">${task.description}</p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold px-2 py-1 rounded-full ${
+                task.difficulty === 'easy' ? 'bg-emerald-100 text-emerald-600' :
+                task.difficulty === 'medium' ? 'bg-amber-100 text-amber-600' :
+                task.difficulty === 'hard' ? 'bg-red-100 text-red-600' :
+                'bg-purple-100 text-purple-600'
+              }">${difficultyLabels[task.difficulty]}</span>
+              <div class="text-right">
+                <span class="text-indigo-600 font-bold">${task.points} ұпай</span>
+                ${totalAttempts > 0 ? `<div class="text-xs text-slate-400">${totalAttempts} әрекет</div>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Render projects
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const difficultyLabels = { easy: 'Жеңіл', medium: 'Орташа', hard: 'Қиын', expert: 'Эксперт' };
+      
+      grid.innerHTML = projectsData.map(project => `
+        <div class="glass-card rounded-2xl p-6 task-card transition-all">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-3xl">
+              ${project.icon}
+            </div>
+            <div class="flex-1">
+              <h4 class="font-bold text-xl mb-1">${project.title}</h4>
+              <p class="text-slate-500 text-sm">${project.description.substring(0, 80)}...</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-4">
+            ${project.skills.map(s => `<span class="text-xs px-2 py-1 bg-slate-100 rounded-full text-slate-600">${s}</span>`).join('')}
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t">
+            <div class="flex items-center gap-4 text-sm text-slate-500">
+              <span>⏱️ ${project.duration}</span>
+              <span class="px-2 py-1 rounded-full ${
+                project.difficulty === 'easy' ? 'bg-emerald-100 text-emerald-600' :
+                project.difficulty === 'medium' ? 'bg-amber-100 text-amber-600' :
+                project.difficulty === 'hard' ? 'bg-red-100 text-red-600' :
+                'bg-purple-100 text-purple-600'
+              } text-xs font-semibold">${difficultyLabels[project.difficulty]}</span>
+            </div>
+            <button onclick="openProject('${project.id}')" class="px-4 py-2 bg-indigo-600 text-white text-sm font-semibold rounded-lg hover:bg-indigo-700 transition-all">
+              Бастау →
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Open project modal
+    function openProject(projectId) {
+      const project = projectsData.find(p => p.id === projectId);
+      if (!project) return;
+      
+      const difficultyLabels = { easy: 'Жеңіл', medium: 'Орташа', hard: 'Қиын', expert: 'Эксперт' };
+      
+      document.getElementById('project-modal-icon').textContent = project.icon;
+      document.getElementById('project-modal-title').textContent = project.title;
+      document.getElementById('project-modal-description').textContent = project.description;
+      document.getElementById('project-modal-duration').textContent = `⏱️ ${project.duration}`;
+      
+      const diffClass = project.difficulty === 'easy' ? 'bg-emerald-100 text-emerald-600' :
+                       project.difficulty === 'medium' ? 'bg-amber-100 text-amber-600' :
+                       project.difficulty === 'hard' ? 'bg-red-100 text-red-600' :
+                       'bg-purple-100 text-purple-600';
+      
+      document.getElementById('project-modal-difficulty').className = `text-xs font-semibold px-3 py-1 rounded-full ${diffClass}`;
+      document.getElementById('project-modal-difficulty').textContent = difficultyLabels[project.difficulty];
+      
+      // Skills
+      document.getElementById('project-modal-skills').innerHTML = project.skills.map(s => 
+        `<span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-sm font-semibold">${s}</span>`
+      ).join('');
+      
+      // Steps
+      document.getElementById('project-modal-steps').innerHTML = project.steps.map(step => 
+        `<li class="mb-1">${step}</li>`
+      ).join('');
+      
+      // Ideas
+      document.getElementById('project-modal-ideas').innerHTML = project.ideas.map(idea => 
+        `<li>${idea}</li>`
+      ).join('');
+      
+      document.getElementById('project-modal').classList.remove('hidden');
+    }
+    
+    // Close project modal
+    function closeProjectModal() {
+      document.getElementById('project-modal').classList.add('hidden');
+    }
+
+    // Open task modal
+    function openTask(taskId) {
+      currentTask = tasksData.find(t => t.id === taskId);
+      if (!currentTask) return;
+      
+      const categoryLabels = { algorithm: 'Алгоритм', logic: 'Логика', coding: 'Бағдарламалау' };
+      const attempts = currentData.filter(d => d.task_id === currentTask.id);
+      const correctAttempts = attempts.filter(d => d.is_correct).length;
+      const incorrectAttempts = attempts.filter(d => !d.is_correct).length;
+      
+      document.getElementById('modal-category').textContent = categoryLabels[currentTask.category];
+      document.getElementById('modal-title').textContent = currentTask.title;
+      document.getElementById('modal-content').innerHTML = currentTask.content;
+      document.getElementById('solution-input').value = '';
+      document.getElementById('notes-input').value = '';
+      
+      // Show attempts
+      const attemptsDiv = document.getElementById('modal-attempts');
+      if (attempts.length > 0) {
+        attemptsDiv.innerHTML = `
+          Әрекеттер: 
+          ${correctAttempts > 0 ? `<span class="attempt-badge attempt-correct">✓ ${correctAttempts} дұрыс</span>` : ''}
+          ${incorrectAttempts > 0 ? `<span class="attempt-badge attempt-incorrect">✗ ${incorrectAttempts} қате</span>` : ''}
+        `;
+      } else {
+        attemptsDiv.innerHTML = '';
+      }
+      
+      const submitBtn = document.getElementById('submit-solution-btn');
+      submitBtn.textContent = '✓ Тексеру';
+      submitBtn.disabled = false;
+      submitBtn.className = 'flex-1 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold rounded-xl hover:shadow-lg transition-all';
+      
+      document.getElementById('task-modal').classList.remove('hidden');
+    }
+
+    // Close modal
+    function closeModal() {
+      document.getElementById('task-modal').classList.add('hidden');
+      currentTask = null;
+    }
+
+    // Submit solution with answer checking
+    async function submitSolution() {
+      if (!currentTask || !window.dataSdk) return;
+      
+      if (currentData.length >= 999) {
+        showFeedback('error', '⚠️ Деректер лимитіне жеттіңіз (999). Кейбір ескі жазбаларды өшіріңіз.');
+        return;
+      }
+      
+      const userAnswer = document.getElementById('solution-input').value.trim().toLowerCase();
+      
+      if (!userAnswer) {
+        showFeedback('error', '⚠️ Жауапты жазыңыз!');
+        return;
+      }
+      
+      const submitBtn = document.getElementById('submit-solution-btn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Тексерілуде...';
+      
+      // Check answer
+      let isCorrect = false;
+      const correctAnswer = currentTask.correctAnswer.toLowerCase();
+      
+      if (currentTask.answerType === 'exact') {
+        isCorrect = userAnswer === correctAnswer || userAnswer === correctAnswer.replace(/\s/g, '');
+      } else if (currentTask.answerType === 'contains') {
+        isCorrect = userAnswer.includes(correctAnswer) || correctAnswer.includes(userAnswer);
+      }
+      
+      const earnedPoints = isCorrect ? currentTask.points : 0;
+      
+      const result = await window.dataSdk.create({
+        type: 'completion',
+        student_name: 'Оқушы',
+        task_id: currentTask.id,
+        task_title: currentTask.title,
+        score: earnedPoints,
+        completed_at: new Date().toISOString(),
+        notes: document.getElementById('notes-input').value || '',
+        is_correct: isCorrect,
+        user_answer: document.getElementById('solution-input').value.trim()
+      });
+      
+      if (result.isOk) {
+        if (isCorrect) {
+          showFeedback('success', `🎉 Дұрыс жауап! +${currentTask.points} ұпай жиналды!`);
+          submitBtn.textContent = '✓ Дұрыс!';
+          submitBtn.className = 'flex-1 py-3 bg-emerald-600 text-white font-bold rounded-xl';
+        } else {
+          showFeedback('error', `❌ Қате жауап. Дұрыс жауап: <strong>${currentTask.correctAnswer}</strong><br>Қайта көріңіз!`);
+          submitBtn.textContent = '❌ Қайта көру';
+          submitBtn.className = 'flex-1 py-3 bg-red-600 text-white font-bold rounded-xl';
+          setTimeout(() => {
+            submitBtn.disabled = false;
+            submitBtn.textContent = '✓ Тексеру';
+            submitBtn.className = 'flex-1 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold rounded-xl hover:shadow-lg transition-all';
+          }, 3000);
+          return;
+        }
+        setTimeout(() => closeModal(), 2500);
+      } else {
+        submitBtn.textContent = '✓ Тексеру';
+        submitBtn.disabled = false;
+        showFeedback('error', '⚠️ Қате орын алды. Қайталап көріңіз.');
+      }
+    }
+    
+    // Show feedback message
+    function showFeedback(type, message) {
+      const modalContent = document.getElementById('modal-content');
+      const existingFeedback = modalContent.querySelector('.feedback-message');
+      if (existingFeedback) existingFeedback.remove();
+      
+      const feedbackClass = type === 'success' ? 'bg-emerald-100 text-emerald-700' : 
+                           type === 'error' ? 'bg-red-100 text-red-700' : 
+                           'bg-amber-100 text-amber-700';
+      
+      const feedbackDiv = document.createElement('div');
+      feedbackDiv.className = `feedback-message ${feedbackClass} p-4 rounded-lg mb-4 font-semibold animate-slide-up`;
+      feedbackDiv.innerHTML = message;
+      
+      modalContent.insertBefore(feedbackDiv, modalContent.firstChild);
+    }
+
+    // Update statistics
+    function updateStats() {
+      const totalAttempts = currentData.length;
+      const correctAttempts = currentData.filter(d => d.is_correct).length;
+      const points = currentData.filter(d => d.is_correct).reduce((sum, d) => sum + (d.score || 0), 0);
+      
+      document.getElementById('stat-completed').textContent = totalAttempts;
+      document.getElementById('stat-correct').textContent = correctAttempts;
+      document.getElementById('stat-points').textContent = points;
+    }
+
+    // Update tasks completion status
+    function updateTasksCompletion() {
+      renderTasks();
+    }
+
+    // Render results section
+    function renderResults() {
+      const totalAttempts = currentData.length;
+      const correctAttempts = currentData.filter(d => d.is_correct).length;
+      const incorrectAttempts = totalAttempts - correctAttempts;
+      const points = currentData.filter(d => d.is_correct).reduce((sum, d) => sum + (d.score || 0), 0);
+      
+      document.getElementById('results-total').textContent = totalAttempts;
+      document.getElementById('results-correct').textContent = correctAttempts;
+      document.getElementById('results-incorrect').textContent = incorrectAttempts;
+      document.getElementById('results-points').textContent = points;
+      
+      // Group by task
+      const taskStats = {};
+      tasksData.forEach(task => {
+        const attempts = currentData.filter(d => d.task_id === task.id);
+        const correct = attempts.filter(d => d.is_correct).length;
+        const incorrect = attempts.length - correct;
+        const earnedPoints = currentData.filter(d => d.task_id === task.id && d.is_correct).reduce((sum, d) => sum + (d.score || 0), 0);
+        const accuracy = attempts.length > 0 ? Math.round((correct / attempts.length) * 100) : 0;
+        
+        taskStats[task.id] = {
+          title: task.title,
+          total: attempts.length,
+          correct,
+          incorrect,
+          accuracy,
+          points: earnedPoints
+        };
+      });
+      
+      const tbody = document.getElementById('results-tbody');
+      const hasData = Object.values(taskStats).some(s => s.total > 0);
+      
+      if (!hasData) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="text-center py-8 text-slate-400">
+              Әзірше орындалған тапсырмалар жоқ
+            </td>
+          </tr>
+        `;
+      } else {
+        tbody.innerHTML = Object.entries(taskStats)
+          .filter(([_, stats]) => stats.total > 0)
+          .map(([taskId, stats]) => `
+            <tr class="border-b border-slate-100 hover:bg-slate-50">
+              <td class="py-3 px-4 font-medium">${stats.title}</td>
+              <td class="py-3 px-4 text-center">${stats.total}</td>
+              <td class="py-3 px-4 text-center text-emerald-600 font-semibold">${stats.correct}</td>
+              <td class="py-3 px-4 text-center text-red-600 font-semibold">${stats.incorrect}</td>
+              <td class="py-3 px-4 text-center">
+                <span class="px-2 py-1 rounded-full text-xs font-semibold ${
+                  stats.accuracy >= 80 ? 'bg-emerald-100 text-emerald-700' :
+                  stats.accuracy >= 50 ? 'bg-amber-100 text-amber-700' :
+                  'bg-red-100 text-red-700'
+                }">${stats.accuracy}%</span>
+              </td>
+              <td class="py-3 px-4 text-right font-bold text-purple-600">${stats.points}</td>
+            </tr>
+          `).join('');
+      }
+    }
+
+    // Render progress
+    function renderProgress() {
+      const totalAttempts = currentData.length;
+      const correctAttempts = currentData.filter(d => d.is_correct).length;
+      const percent = totalAttempts > 0 ? Math.round((correctAttempts / totalAttempts) * 100) : 0;
+      const points = currentData.filter(d => d.is_correct).reduce((sum, d) => sum + (d.score || 0), 0);
+      
+      // Update progress circle
+      const circle = document.getElementById('progress-circle');
+      const circumference = 2 * Math.PI * 40;
+      const offset = circumference - (percent / 100) * circumference;
+      circle.style.strokeDashoffset = offset;
+      
+      document.getElementById('progress-percent').textContent = `${percent}%`;
+      document.getElementById('progress-attempts').textContent = totalAttempts;
+      document.getElementById('progress-completed').textContent = correctAttempts;
+      document.getElementById('progress-points').textContent = points;
+      
+      // Render recent activity
+      const activityContainer = document.getElementById('recent-activity');
+      if (currentData.length > 0) {
+        const recent = [...currentData].sort((a, b) => 
+          new Date(b.completed_at) - new Date(a.completed_at)
+        ).slice(0, 5);
+        
+        activityContainer.innerHTML = recent.map(item => {
+          const date = new Date(item.completed_at);
+          const dateStr = date.toLocaleDateString('kk-KZ', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+          const statusIcon = item.is_correct ? '✓' : '✗';
+          const statusColor = item.is_correct ? 'emerald' : 'red';
+          
+          return `
+            <div class="flex items-center gap-4 p-3 bg-slate-50 rounded-xl">
+              <div class="w-10 h-10 rounded-full bg-${statusColor}-100 flex items-center justify-center text-${statusColor}-600">${statusIcon}</div>
+              <div class="flex-1">
+                <div class="font-semibold">${item.task_title}</div>
+                <div class="text-sm text-slate-500">${dateStr}</div>
+              </div>
+              <div class="text-${statusColor}-600 font-bold">${item.is_correct ? '+' : ''}${item.score}</div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        activityContainer.innerHTML = `
+          <div class="text-center py-8 text-slate-400">
+            <div class="text-4xl mb-2">📝</div>
+            <p>Әзірше орындалған тапсырмалар жоқ</p>
+            <button onclick="showSection('tasks')" class="mt-4 px-4 py-2 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition-all">
+              Тапсырманы бастау
+            </button>
+          </div>
+        `;
+      }
+      
+      // Render completed tasks list
+      const listContainer = document.getElementById('completed-tasks-list');
+      if (currentData.length > 0) {
+        listContainer.innerHTML = currentData.map(item => {
+          const statusIcon = item.is_correct ? '✓' : '✗';
+          const statusClass = item.is_correct ? 'bg-emerald-500' : 'bg-red-500';
+          
+          return `
+            <div class="flex items-center gap-4 p-4 border-b last:border-0">
+              <div class="w-8 h-8 rounded-full ${statusClass} flex items-center justify-center text-white text-sm">${statusIcon}</div>
+              <div class="flex-1">
+                <div class="font-semibold">${item.task_title}</div>
+                ${item.user_answer ? `<div class="text-sm text-slate-500">Жауап: ${item.user_answer}</div>` : ''}
+                ${item.notes ? `<div class="text-sm text-slate-500">${item.notes}</div>` : ''}
+              </div>
+              <div class="text-right">
+                <div class="${item.is_correct ? 'text-emerald-600' : 'text-red-600'} font-bold">${item.is_correct ? '+' : ''}${item.score} ұпай</div>
+                <div class="text-xs text-slate-400">${new Date(item.completed_at).toLocaleDateString('kk-KZ')}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        listContainer.innerHTML = `
+          <div class="text-center py-8 text-slate-400">
+            Орындалған тапсырмалар осында көрінеді
+          </div>
+        `;
+      }
+    }
+
+    // Close modals on backdrop click
+    document.getElementById('task-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'task-modal') closeModal();
+    });
+    
+    document.getElementById('project-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'project-modal') closeProjectModal();
+    });
+
+    // Initialize app
+    initApp();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d58f223c157e4bd',t:'MTc3MjM3NjMzMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
